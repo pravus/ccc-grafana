@@ -1,7 +1,7 @@
 FROM alpine:3 AS builder
 
-ENV GRAFANA_VERSION 11.2.0
-ENV GRAFANA_SHA256 c441f869b7ea70559778bb31b603810e79f36aee26755be404368b3063b4825a
+ENV GRAFANA_VERSION 13.3.2
+ENV GRAFANA_SHA256 985f731bd65b896ba2f10c4a5fee46e2d4fe0dfb9118a6ada67aab6b46711fee
 
 RUN apk --no-cache update \
  && apk --no-cache upgrade \
@@ -13,7 +13,7 @@ WORKDIR /opt
 RUN curl -sSLO "https://dl.grafana.com/enterprise/release/grafana-enterprise-${GRAFANA_VERSION}.linux-amd64.tar.gz" \
  && echo "${GRAFANA_SHA256}  grafana-enterprise-${GRAFANA_VERSION}.linux-amd64.tar.gz" | sha256sum -cw - \
  && tar xzvf "grafana-enterprise-${GRAFANA_VERSION}.linux-amd64.tar.gz" \
- && mv "grafana-v${GRAFANA_VERSION}" grafana
+ && mv "grafana-${GRAFANA_VERSION}" grafana
 
 
 FROM alpine:3
