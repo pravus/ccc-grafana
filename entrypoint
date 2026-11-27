@@ -5,6 +5,6 @@ set -e
 [ -n "${ROOT_URL}" ] && export GF_SERVER_ROOT_URL="${ROOT_URL}"
 [ -n "${SERVE_FROM_SUB_PATH}" ] && export GF_SERVER_SERVE_FROM_SUB_PATH="${SERVE_FROM_SUB_PATH}"
 
-exec /opt/grafana/bin/grafana \
+exec /opt/grafana/bin/grafana server \
   --homepath="${GF_PATHS_HOME:-/opt/grafana}" \
   "$@"
