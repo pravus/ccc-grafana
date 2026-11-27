@@ -28,10 +28,10 @@ WORKDIR /opt/grafana
 
 COPY --from=builder --chown=grafana:grafana /opt/grafana /opt/grafana
 COPY --chmod=755 entrypoint /entrypoint
-COPY --chown=grafana:grafana grafana /home/grafana
-COPY --chown=root:root root /root
+COPY --chown=grafana:grafana grafana /opt/grafana
 
-ENV PATH="/opt/grafana/bin:${PATH}" \
+ENV ENV="/opt/grafana/.ashrc" \
+    PATH="/opt/grafana/bin:${PATH}" \
     GF_PATHS_HOME="/opt/grafana" \
     GF_PATHS_DATA="/opt/grafana/data" \
     GF_PATHS_LOGS="/opt/grafana/logs" \
